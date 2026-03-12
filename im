@@ -1,0 +1,39 @@
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+
+
+UserInputService.MouseIconEnabled = false
+
+
+if player.PlayerGui:FindFirstChild("CustomCrosshair") then
+    player.PlayerGui.CustomCrosshair:Destroy()
+end
+
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "CustomCrosshair"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = player:WaitForChild("PlayerGui")
+
+
+local crosshair = Instance.new("ImageLabel")
+crosshair.Parent = gui
+crosshair.BackgroundTransparency = 1
+crosshair.AnchorPoint = Vector2.new(0.5, 0.5)
+crosshair.Position = UDim2.new(0.5, 0, 0.5, 0)
+
+
+crosshair.Size = UDim2.new(0, 24, 0, 24)
+
+crosshair.Image = "rbxassetid://97119437608195"
+
+
+crosshair.ImageTransparency = 0
+
+
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+    crosshair.Position = UDim2.new(0.5, 0, 0.5, 0)
+end) 
